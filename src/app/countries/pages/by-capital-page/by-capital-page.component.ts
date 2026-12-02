@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { CountriesService } from '../../services/countries.service';
+import { Country } from '../../interfaces/country';
 
 @Component({
   selector: 'app-by-capital-page',
@@ -6,7 +8,14 @@ import { Component } from '@angular/core';
   styles: ``,
 })
 export class ByCapitalPageComponent {
+  countries: Country[] = [];
+
+  constructor(private countriesService: CountriesService) {}
+
   searchByCapital(value: string) {
-    console.log(value);
+    this.countriesService.searchCapital(value).subscribe((res) => {
+      console.log('Respuesta: ', res);
+      this.countries = res;
+    });
   }
 }

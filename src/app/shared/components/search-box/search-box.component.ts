@@ -10,6 +10,7 @@ export class SearchBoxComponent {
   @Output() onValue: EventEmitter<string> = new EventEmitter();
 
   onInputChange(value: string) {
+    if (value.length === 0) return;
     this.onValue.emit(value);
   }
 }
